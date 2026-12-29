@@ -19,6 +19,7 @@
 </p>
 
 <p align="center">
+  <a href="docs/DS102_Article_HPT_3.pdf">Bài báo (PDF)</a> ·
   <a href="src/">Mã nguồn</a> ·
   <a href="results/verification/">Kiểm tra kết quả không cần huấn luyện lại</a> ·
   <a href="docs/pipeline.md">Hướng dẫn chạy</a> ·
