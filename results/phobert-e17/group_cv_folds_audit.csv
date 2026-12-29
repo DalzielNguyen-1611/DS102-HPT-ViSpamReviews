@@ -1,0 +1,6 @@
+﻿Fold,Train_samples,Val_samples,Train_unique_products,Val_unique_products,Product_overlap,Val_Class1_count
+1,11445,2861,1337,336,0,42
+2,11445,2861,1346,327,0,43
+3,11445,2861,1335,338,0,42
+4,11443,2863,1338,335,0,43
+5,11446,2860,1336,337,0,41

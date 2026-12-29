@@ -1,0 +1,8 @@
+{
+  "Cau_hinh": "A",
+  "Fold": 4,
+  "Best_Epoch": 8,
+  "Train_Time_Sec": 918.42,
+  "Outer_Macro_F1": 0.778,
+  "Outer_Accuracy": 0.9046
+}

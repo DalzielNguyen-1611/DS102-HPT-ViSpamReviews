@@ -2,6 +2,10 @@
 
 [Quay lại README](../README.md) · [Ghép từ cache](#replay) · [Nhánh A](#a) · [Nhánh B](#b) · [Nhánh C](#c) · [Xuất CSV](#export)
 
+[![Sơ đồ ba nhánh tạo bản nộp của nhóm HPT](images/pipeline.png)](images/pipeline.png)
+
+[Xem kết quả theo fold và nhật ký huấn luyện](../results/)
+
 <a id="replay"></a>
 ## Ghép từ cache có sẵn
 
