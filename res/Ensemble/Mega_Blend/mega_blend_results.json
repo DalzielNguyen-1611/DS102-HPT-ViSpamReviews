@@ -1,0 +1,40 @@
+{
+    "mega_blend_4": {
+        "models": [
+            "PhoBERT",
+            "Linear",
+            "LGBM",
+            "CatBoost"
+        ],
+        "weights": {
+            "PhoBERT": 0.3936,
+            "Linear": 0.3091,
+            "LGBM": 0.1133,
+            "CatBoost": 0.184
+        },
+        "dev_f1": 0.7274,
+        "dev_acc": 0.9119,
+        "kaggle_public_lb": 0.76454
+    },
+    "ultra_mega_blend_6": {
+        "models": [
+            "PhoBERT",
+            "DenyBert",
+            "BERT",
+            "Linear",
+            "LGBM",
+            "CatBoost"
+        ],
+        "weights": {
+            "PhoBERT": 0.301,
+            "DenyBert": 0.1287,
+            "BERT": 0.1735,
+            "Linear": 0.1659,
+            "LGBM": 0.1397,
+            "CatBoost": 0.0912
+        },
+        "dev_f1": 0.7354,
+        "dev_acc": 0.917,
+        "kaggle_public_lb": 0.78516
+    }
+}

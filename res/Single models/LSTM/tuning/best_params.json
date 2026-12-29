@@ -1,0 +1,9 @@
+{
+    "embed_dim": 128,
+    "hidden_dim": 256,
+    "num_layers": 2,
+    "dropout": 0.30000000000000004,
+    "lr": 0.0010492513632901024,
+    "weight_decay": 6.88075024326369e-05,
+    "batch_size": 64
+}

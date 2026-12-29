@@ -1,0 +1,46 @@
+# Competition inputs, local artifacts and credentials
+/dataset/
+/models/
+/outputs/
+/catboost_info/
+**/catboost_info/
+**/.hf_cache/
+**/wandb/
+**/runs/
+**/checkpoints/
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.csv
+*.tsv
+*.parquet
+*.npz
+*.npy
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.pkl
+*.joblib
+*.db*
+*.sqlite*
+*.zip
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+# Only checked-in code and selected parameter files belong under res.
+/res/**
+!/res/**/
+!/res/update_summary.py
+!/res/Single models/*/tuning/best_params.json
+!/res/Ensemble/tuned_top_5_percent_ensembles.json
+!/res/Ensemble/Mega_Blend/mega_blend_results.json

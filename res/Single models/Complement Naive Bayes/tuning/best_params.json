@@ -1,0 +1,7 @@
+{
+    "alpha": 0.09519481376490874,
+    "norm": false,
+    "sublinear_tf": false,
+    "ngram_max": 3,
+    "min_df": 2
+}

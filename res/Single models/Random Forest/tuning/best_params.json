@@ -1,0 +1,7 @@
+{
+    "n_estimators": 200,
+    "max_depth": 40,
+    "min_samples_split": 5,
+    "class_weight": "balanced",
+    "sublinear_tf": false
+}

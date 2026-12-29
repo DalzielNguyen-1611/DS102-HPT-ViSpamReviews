@@ -1,0 +1,8 @@
+{
+    "embed_dim": 256,
+    "num_filters": 256,
+    "dropout": 0.2,
+    "lr": 0.0007166350802546331,
+    "weight_decay": 0.0004281414549556319,
+    "batch_size": 32
+}

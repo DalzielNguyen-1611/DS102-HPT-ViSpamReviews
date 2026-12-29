@@ -1,0 +1,8 @@
+{
+    "C": 19.04714058622468,
+    "class_weight": "balanced",
+    "solver": "lbfgs",
+    "sublinear_tf": true,
+    "ngram_max": 2,
+    "min_df": 2
+}

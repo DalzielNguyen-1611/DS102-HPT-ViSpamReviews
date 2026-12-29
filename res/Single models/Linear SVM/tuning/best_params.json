@@ -1,0 +1,8 @@
+{
+    "C": 0.4884508330950266,
+    "loss": "hinge",
+    "class_weight": "balanced",
+    "word_ngram_max": 3,
+    "char_ngram_max": 5,
+    "sublinear_tf": true
+}
