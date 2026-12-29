@@ -48,4 +48,4 @@ Với bộ dữ liệu **ViSpamReviews** do môn học cung cấp, nhóm phân l
 
 Hệ thống kết hợp dự đoán của nhiều mô hình bằng **stacking**. Khi độ tin cậy thấp, nhóm bổ sung một nhãn tham chiếu bằng **anchor blending**. Bản nộp cuối đạt **Public Macro-F1 0.80773**, tăng 0.01284 so với Qwen3-4B, mô hình đơn tốt nhất của nhóm.
 
-[Xem sơ đồ phương pháp](docs/images/pipeline.png) · [Điểm từng fold](results/stacking/oof_by_fold.csv) · [Nhật ký PhoBERT](results/phobert-e15/logs/)
+[Xem sơ đồ phương pháp](docs/images/pipeline.png) · [Điểm từng fold](results/stacking/oof_by_fold.csv) · [Nhật ký PhoBERT](results/phobert-e15/logs/) · [Optuna ViSoBERT](results/visobert/optuna_trials.csv)

@@ -2,7 +2,7 @@
 
 [Trang chính](../README.md) · [Hướng dẫn chạy](../docs/pipeline.md)
 
-Các tệp dưới đây được sao chép từ những lần chạy đã lưu của nhóm HPT. Thư mục này chỉ chứa số liệu tổng hợp theo mô hình, cấu hình và fold.
+Các tệp dưới đây được trích từ kết quả và nhật ký đã lưu của nhóm HPT. Thư mục này chỉ chứa số liệu tổng hợp theo mô hình, cấu hình và fold.
 
 ## 1. PhoBERT trên 14.306 mẫu Train
 
@@ -29,8 +29,26 @@ Bốn mô hình cơ sở là Linear SVM, Qwen3-4B, Gemma-3-4B và ViSoBERT. Các
 
 [Mã đánh giá OOF](../src/Feature%20fusion/evaluate_meta_oof.py) ghi các bảng vào `res/Feature fusion/Final_Ensemble_15896/meta_oof_evaluation/`. [Mã stacking và ghép bản nộp](../src/Feature%20fusion/step4_final_stack_and_blend.py) mô tả các bước tiếp theo.
 
+### Qwen3-4B, Gemma-3-4B và ViSoBERT
+
+Bảng dưới đây trích Macro-F1 từ [kết quả OOF theo fold](stacking/oof_by_fold.csv). Nhấn vào tên mô hình để xem mã huấn luyện.
+
+| Mô hình | Fold 0 | Fold 1 | Fold 2 | Fold 3 | Fold 4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Qwen3-4B](../src/Feature%20fusion/step2_train_qwen3_4b_qlora.py) | 0,78906 | 0,78263 | 0,76322 | 0,74987 | 0,76022 |
+| [Gemma-3-4B](../src/Feature%20fusion/step3_train_gemma3_4b_qlora.py) | 0,76888 | 0,77077 | 0,77768 | 0,75224 | 0,74556 |
+| [ViSoBERT](../src/Feature%20fusion/step4_train_visobert.py) | 0,75016 | 0,74833 | 0,76222 | 0,75754 | 0,75275 |
+
+Sau mỗi fold, cả ba script in điểm ra màn hình, lưu xác suất dự đoán rồi xóa thư mục checkpoint tạm. Các tệp đã lưu của đợt huấn luyện 5 fold không chứa loss hay điểm đánh giá theo epoch.
+
+### Lịch sử tinh chỉnh ViSoBERT
+
+[CSV lịch sử Optuna](visobert/optuna_trials.csv) trích từ `optuna_visobert.db` của nhóm. [Script tinh chỉnh](../src/Feature%20fusion/tune_visobert_optuna.py) đặt mục tiêu 40 lượt và dùng fold 0 để đánh giá. Cơ sở dữ liệu lưu 29 lượt, gồm 28 lượt hoàn tất và 1 lượt thất bại (lượt 28, để trống điểm).
+
+Mỗi dòng ghi thời gian bắt đầu và kết thúc, trạng thái, siêu tham số và Macro-F1 trên fold 0. Cột `configured_epochs` là số epoch dự kiến. Lượt 14 đạt điểm cao nhất trong các lượt đã lưu (**0,77115**). Điểm này chỉ dùng để so sánh các cấu hình trong đợt tinh chỉnh riêng.
+
 ## 3. Cách đọc kết quả
 
 **0,79698** là Macro-F1 gộp của tổ hợp stacking trước khi điều chỉnh điểm lớp trên dữ liệu có nhãn. **0,80773** là Public Macro-F1 của bản nộp cuối sau khi ghép ba nhánh và áp dụng anchor trên phần Test công khai. Hai điểm được đo trên hai tập khác nhau.
 
-Các tệp lưu lại quá trình huấn luyện PhoBERT và kết quả đánh giá theo fold. Chúng không xác minh độc lập tác giả hay điểm Public. Nhóm giữ riêng dữ liệu gốc, dự đoán từng mẫu và checkpoint. Xem [giới hạn khi dựng lại nhãn Master](../docs/pipeline.md#a) trước khi tái lập.
+Các tệp lưu lại quá trình huấn luyện PhoBERT, lịch sử tinh chỉnh ViSoBERT và kết quả đánh giá theo fold. Chúng không xác minh độc lập tác giả hay điểm Public. Nhóm giữ riêng dữ liệu gốc, dự đoán từng mẫu và checkpoint. Xem [giới hạn khi dựng lại nhãn Master](../docs/pipeline.md#a) trước khi tái lập.
