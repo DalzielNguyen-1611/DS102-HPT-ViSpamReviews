@@ -20,6 +20,7 @@
 
 <p align="center">
   <a href="src/">Mã nguồn</a> ·
+  <a href="results/verification/">Kiểm tra kết quả không cần huấn luyện lại</a> ·
   <a href="docs/pipeline.md">Hướng dẫn chạy</a> ·
   <a href="results/">Kết quả và nhật ký huấn luyện</a>
 </p>

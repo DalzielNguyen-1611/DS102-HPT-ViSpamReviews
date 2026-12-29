@@ -6,6 +6,8 @@
 
 [Xem kết quả theo fold và nhật ký huấn luyện](../results/)
 
+**Kiểm tra nhanh từ GitHub** bằng `python tools/verify.py` với NumPy. [Gói kiểm tra](../results/verification/) đã có các xác suất cần thiết. Có thể tính lại điểm Dev và OOF bằng dữ liệu môn học hoặc dựng CSV từ tệp nộp mẫu. Phần bên dưới dành cho quy trình dùng cache gốc trên máy nhóm.
+
 <a id="replay"></a>
 ## Ghép từ cache có sẵn
 
@@ -25,7 +27,7 @@ res/
     └── Final_Ensemble_15896/final_stack_probs.npz
 ```
 
-Dùng `python tools/submission.py replay` như trong [README](../README.md). Tiện ích mới này dùng lại các hàm đọc xác suất, kiểm tra ID và kiểm tra CSV trong [script cuối](../src/Feature%20fusion/step4_final_stack_and_blend.py). Nó đọc `P_stack_test` và `m_final` đã lưu. Cache stack không chứa ID, vì vậy phải giữ nguyên thứ tự Test khi tạo và khi đọc cache. Chỉ dùng tệp đáng tin cậy vì một số cache lịch sử chứa mảng đối tượng và được đọc với `allow_pickle=True`.
+Dùng `python tools/submission.py replay` khi đã có đủ các tệp trên. Tiện ích mới này dùng lại các hàm đọc xác suất, kiểm tra ID và kiểm tra CSV trong [script cuối](../src/Feature%20fusion/step4_final_stack_and_blend.py). Nó đọc `P_stack_test` và `m_final` đã lưu. Cache stack không chứa ID, vì vậy phải giữ nguyên thứ tự Test khi tạo và khi đọc cache. Chỉ dùng tệp đáng tin cậy vì một số cache lịch sử chứa mảng đối tượng và được đọc với `allow_pickle=True`.
 
 ## Chuẩn bị cho huấn luyện
 

@@ -2,7 +2,9 @@
 
 [Trang chính](../README.md) · [Hướng dẫn chạy](../docs/pipeline.md)
 
-Các tệp dưới đây được trích từ kết quả và nhật ký đã lưu của nhóm HPT. Thư mục này chỉ chứa số liệu tổng hợp theo mô hình, cấu hình và fold.
+[Kiểm tra kết quả bằng NumPy](verification/) · [28 cấu hình trên Dev](verification/dev_comparison.csv) · [174 lượt Optuna của 6 mô hình đơn](verification/single_optuna.csv)
+
+Chạy `python tools/verify.py` từ thư mục gốc để đối chiếu 3.974 dự đoán cuối. Thêm `--data dataset` để tính lại điểm Dev và OOF từ Train và Dev của môn học. **9/28 cấu hình Dev** cho điểm khác báo cáo từng lần chạy. [Bảng đối chiếu](verification/dev_comparison.csv) giữ cả hai bộ số liệu.
 
 ## 1. PhoBERT trên 14.306 mẫu Train
 
@@ -51,4 +53,4 @@ Mỗi dòng ghi thời gian bắt đầu và kết thúc, trạng thái, siêu t
 
 **0,79698** là Macro-F1 gộp của tổ hợp stacking trước khi điều chỉnh điểm lớp trên dữ liệu có nhãn. **0,80773** là Public Macro-F1 của bản nộp cuối sau khi ghép ba nhánh và áp dụng anchor trên phần Test công khai. Hai điểm được đo trên hai tập khác nhau.
 
-Các tệp lưu lại quá trình huấn luyện PhoBERT, lịch sử tinh chỉnh ViSoBERT và kết quả đánh giá theo fold. Chúng không xác minh độc lập tác giả hay điểm Public. Nhóm giữ riêng dữ liệu gốc, dự đoán từng mẫu và checkpoint. Xem [giới hạn khi dựng lại nhãn Master](../docs/pipeline.md#a) trước khi tái lập.
+Các tệp lưu lại quá trình huấn luyện PhoBERT, lịch sử tinh chỉnh ViSoBERT và kết quả đánh giá theo fold. Chúng không xác minh độc lập tác giả hay điểm Public. Nhóm chỉ công bố các mảng dự đoán cần cho việc kiểm tra và giữ riêng dữ liệu gốc, ID, nhãn thật cùng checkpoint. Xem [giới hạn khi dựng lại nhãn Master](../docs/pipeline.md#a) trước khi tái lập.
