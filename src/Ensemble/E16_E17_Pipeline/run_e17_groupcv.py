@@ -10,7 +10,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 SEED = 42
 ROOT = Path(__file__).resolve().parents[3]
 TRAIN_PATH = ROOT / "dataset" / "ds102_train.csv"
-E17_DIR = ROOT / "res" / "Ensemble" / "E17_GroupCV"
+E17_DIR = ROOT / "results" / "Ensemble" / "E17_GroupCV"
 E17_DIR.mkdir(parents=True, exist_ok=True)
 
 

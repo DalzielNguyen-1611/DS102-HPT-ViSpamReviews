@@ -15,7 +15,7 @@ optuna.logging.set_verbosity(optuna.logging.WARNING)
 # Paths
 BASE_DIR = Path(__file__).resolve().parents[3]
 DATA_DIR = BASE_DIR / "dataset"
-RES_DIR = BASE_DIR / "res" / "Single models" / "CatBoost" / "tuning"
+RES_DIR = BASE_DIR / "results" / "Single models" / "CatBoost" / "tuning"
 RES_DIR.mkdir(parents=True, exist_ok=True)
 MODEL_NAME = "CatBoost"
 

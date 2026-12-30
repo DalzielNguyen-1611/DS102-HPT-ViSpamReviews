@@ -6,16 +6,16 @@
 
 [Xem kết quả theo fold và nhật ký huấn luyện](../results/)
 
-**Kiểm tra nhanh từ GitHub** bằng `python tools/verify.py` với NumPy. [Gói kiểm tra](../results/verification/) đã có các xác suất cần thiết. Có thể tính lại điểm Dev và OOF bằng dữ liệu môn học hoặc dựng CSV từ tệp nộp mẫu. Phần bên dưới dành cho quy trình dùng cache gốc trên máy nhóm.
+**Kiểm tra nhanh từ GitHub** bằng `python src/tools/verify.py` với NumPy. [Gói kiểm tra](../results/verification/) đã có các xác suất cần thiết. Có thể tính lại điểm Dev và OOF bằng dữ liệu môn học hoặc dựng CSV từ tệp nộp mẫu. Phần bên dưới dành cho quy trình dùng cache gốc trên máy nhóm.
 
 <a id="replay"></a>
 ## Ghép từ cache có sẵn
 
-Đặt tệp theo cấu trúc sau ở thư mục gốc. Tệp JSON đã có trong Git. Các tệp còn lại cần lấy từ bộ dữ liệu và kết quả đã lưu của nhóm.
+Cài các thư viện bằng `python -m pip install -r src/tools/requirements-replay.txt`. Tệp JSON đã có trong Git. Đặt dữ liệu và các tệp còn lại theo cấu trúc dưới đây. Nếu dùng bản lưu cũ, chép các tệp cần thiết từ `res/` sang `results/` và giữ nguyên cấu trúc bên trong.
 
 ```text
 dataset/ds102_test.csv
-res/
+results/
 ├── Ensemble/
 │   ├── E17_GroupCV/e17_a_test_probs.npz
 │   ├── Mega_Blend/
@@ -27,7 +27,7 @@ res/
     └── Final_Ensemble_15896/final_stack_probs.npz
 ```
 
-Dùng `python tools/submission.py replay` khi đã có đủ các tệp trên. Tiện ích mới này dùng lại các hàm đọc xác suất, kiểm tra ID và kiểm tra CSV trong [script cuối](../src/Feature%20fusion/step4_final_stack_and_blend.py). Nó đọc `P_stack_test` và `m_final` đã lưu. Cache stack không chứa ID, vì vậy phải giữ nguyên thứ tự Test khi tạo và khi đọc cache. Chỉ dùng tệp đáng tin cậy vì một số cache lịch sử chứa mảng đối tượng và được đọc với `allow_pickle=True`.
+Dùng `python src/tools/submission.py replay` khi đã có đủ các tệp trên. Tiện ích mới này dùng lại các hàm đọc xác suất, kiểm tra ID và kiểm tra CSV trong [script cuối](../src/Feature%20fusion/step4_final_stack_and_blend.py). Nó đọc `P_stack_test` và `m_final` đã lưu. Cache stack không chứa ID, vì vậy phải giữ nguyên thứ tự Test khi tạo và khi đọc cache. Chỉ dùng tệp đáng tin cậy vì một số cache lịch sử chứa mảng đối tượng và được đọc với `allow_pickle=True`.
 
 ## Chuẩn bị cho huấn luyện
 
@@ -54,8 +54,8 @@ Giữ các trường gốc `id`, `comment`, `rating`, `num_sold`, `num_review`, 
 ## A. Tổ hợp sáu mô hình và nhãn tham chiếu
 
 1. [Các thư mục mô hình đơn](../src/Single%20models/) chứa `train.py` và `tune.py`. Huấn luyện trước rồi tinh chỉnh khi cần. Tên thư mục `RoBERTa` dùng cho PhoBERT-base-v2, `DenyBert` dùng cho mDeBERTa-v3-base. Ví dụ bên dưới minh họa một mô hình. Cần chuẩn bị các checkpoint còn lại theo đường dẫn trong [script tạo cache](../src/Ensemble/benchmark_all_8178_ensembles.py).
-2. Tạo `cached_probs.npz`, xếp hạng các tổ hợp trên Dev rồi tinh chỉnh trọng số. Master dùng ba tổ hợp đầu trong [JSON đã lưu](../res/Ensemble/tuned_top_5_percent_ensembles.json) với tỷ lệ 45/35/20. Hai script tìm kiếm có thể thay thế JSON này.
-3. Tạo bộ sáu mô hình và cache của nó. [Trọng số lưu sẵn](../res/Ensemble/Mega_Blend/mega_blend_results.json) thuộc khóa `ultra_mega_blend_6`. Hai bước này cần checkpoint PhoBERT đã tinh chỉnh, siêu tham số SVM và cache của các mô hình đơn.
+2. Tạo `cached_probs.npz`, xếp hạng các tổ hợp trên Dev rồi tinh chỉnh trọng số. Master dùng ba tổ hợp đầu trong [JSON đã lưu](../results/Ensemble/tuned_top_5_percent_ensembles.json) với tỷ lệ 45/35/20. Hai script tìm kiếm có thể thay thế JSON này.
+3. Tạo bộ sáu mô hình và cache của nó. [Trọng số lưu sẵn](../results/Ensemble/Mega_Blend/mega_blend_results.json) thuộc khóa `ultra_mega_blend_6`. Hai bước này cần checkpoint PhoBERT đã tinh chỉnh, siêu tham số SVM và cache của các mô hình đơn.
 
 ```bash
 python "src/Single models/RoBERTa/train.py"
@@ -68,19 +68,19 @@ python src/Ensemble/train_mega_blend.py
 python src/Ensemble/optimize_ultra_mega_thresholds.py
 ```
 
-**Nhãn nền** do đồng đội cung cấp trong `res/Ensemble/submission_blend_5way_f1_7616.csv`. [Script Team Blend gốc](../src/Ensemble/team_blend_top1.py) xuất các ngưỡng 0.75 và 0.80. Lệnh `team072` bổ sung cách áp cùng quy tắc ở ngưỡng 0.72 để tạo `submission_blend_target_080_thresh_072.csv`. Sau đó Master cập nhật các dự đoán bất đồng ở ngưỡng 0.76.
+**Nhãn nền** do đồng đội cung cấp trong `results/Ensemble/submission_blend_5way_f1_7616.csv`. [Script Team Blend gốc](../src/Ensemble/team_blend_top1.py) xuất các ngưỡng 0.75 và 0.80. Lệnh `team072` bổ sung cách áp cùng quy tắc ở ngưỡng 0.72 để tạo `submission_blend_target_080_thresh_072.csv`. Sau đó Master cập nhật các dự đoán bất đồng ở ngưỡng 0.76.
 
 ```bash
-python tools/submission.py team072
+python src/tools/submission.py team072
 python src/Ensemble/generate_target_080_fine_thresholds.py
 ```
 
-**Lưu ý** bước thứ hai ghi vào `res/Ensemble/Mega_Blend/submission_target_080_thresh_76.csv`. Bản dựng lại từng lệch 19 nhãn. Muốn bám sát kết quả gốc, giữ CSV lịch sử tại đường dẫn này và bỏ qua bước dựng Master. [Script cập nhật DenyBert](../src/Ensemble/run_e2e_deny_and_conquer_top1.py) được lưu để đối chiếu vì có thể thay đổi `cached_probs.npz`.
+**Lưu ý** bước thứ hai ghi vào `results/Ensemble/Mega_Blend/submission_target_080_thresh_76.csv`. Bản dựng lại từng lệch 19 nhãn. Muốn bám sát kết quả gốc, giữ CSV lịch sử tại đường dẫn này và bỏ qua bước dựng Master. [Script cập nhật DenyBert](../src/Ensemble/run_e2e_deny_and_conquer_top1.py) được lưu để đối chiếu vì có thể thay đổi `cached_probs.npz`.
 
 <a id="b"></a>
 ## B. PhoBERT và bước cuối của anchor
 
-E15-A chia năm fold theo lớp trên Train. E17-A dùng nhóm `product_name` để giữ các đánh giá cùng tên sản phẩm trong một fold. Cả hai chỉ đọc bình luận, dùng cấu hình [PhoBERT đã lưu](../res/Single%20models/RoBERTa/tuning/best_params.json).
+E15-A chia năm fold theo lớp trên Train. E17-A dùng nhóm `product_name` để giữ các đánh giá cùng tên sản phẩm trong một fold. Cả hai chỉ đọc bình luận, dùng cấu hình [PhoBERT đã lưu](../results/Single%20models/RoBERTa/tuning/best_params.json).
 
 ```bash
 python "src/Feature fusion/E15_PhoBERT_Fusion/run_experiment.py" --config A
@@ -104,7 +104,7 @@ python "src/Feature fusion/step4_train_visobert.py" --fold -1 --lr 2.13e-5 --epo
 
 Bước đầu gộp Train và Dev, tạo `dataset/folds_15896.csv` với seed 42 và huấn luyện LinearSVC. Ba mô hình còn lại dùng cùng năm fold. Đối với ViSoBERT, lệnh trên dùng thông số báo cáo từ quá trình tìm kiếm. Mặc định script là 4 epoch và learning rate 2e-5. Lệnh gốc chính xác chưa được xác minh.
 
-| Mô hình | Đầu vào | Đường dẫn dưới `res/Feature fusion/` |
+| Mô hình | Đầu vào | Đường dẫn dưới `results/Feature fusion/` |
 |---|---|---|
 | Linear SVM | TF-IDF từ và ký tự cùng 11 đặc trưng số | `LinearSVM_15896/svm_5fold_probs.npz` |
 | Qwen3-4B | Bình luận kèm metadata dạng chữ | `Qwen3_4B_QLoRA/qwen3_4b_5fold_probs.npz` |
@@ -116,12 +116,12 @@ Qwen3 và Gemma dùng `AutoModelForSequenceClassification` với `num_labels=4`.
 <a id="export"></a>
 ## Xuất ba bản nộp từ tầng stacking
 
-Cần các cache của A, B, C, CSV anchor và `res/Feature fusion/Qwen3_4B_QLoRA/sub_qwen3_4b_5fold.csv` để đối chiếu. Kiểm tra cả hai cache PhoBERT và cache sáu mô hình trước khi chạy. Script gốc có thể bỏ qua nhánh bị thiếu và chuẩn hóa lại trọng số.
+Cần các cache của A, B, C, CSV anchor và `results/Feature fusion/Qwen3_4B_QLoRA/sub_qwen3_4b_5fold.csv` để đối chiếu. Kiểm tra cả hai cache PhoBERT và cache sáu mô hình trước khi chạy. Script gốc có thể bỏ qua nhánh bị thiếu và chuẩn hóa lại trọng số.
 
 ```bash
-python "src/Feature fusion/step4_final_stack_and_blend.py" --e15-e17 "res/Feature fusion/E15_PhoBERT_Fusion/e15_a_test_probs.npz" "res/Ensemble/E17_GroupCV/e17_a_test_probs.npz"
+python "src/Feature fusion/step4_final_stack_and_blend.py" --e15-e17 "results/Feature fusion/E15_PhoBERT_Fusion/e15_a_test_probs.npz" "results/Ensemble/E17_GroupCV/e17_a_test_probs.npz"
 ```
 
 Hai meta-learner Logistic Regression và CatBoost dùng 60 đặc trưng gồm 16 đặc trưng văn bản và sản phẩm, 16 xác suất, 16 log xác suất, 4 entropy và 8 thống kê theo lớp. Thành phần thứ ba học một tổ hợp lồi từ 16 xác suất. Cấu hình đã chọn trong lần chạy báo cáo trộn ba thành phần theo tỷ lệ 35/35/30. Một số đặc trưng văn bản được tính trên cả lô Test không nhãn.
 
-Thư mục `res/Feature fusion/Final_Ensemble_15896/` nhận `final_stack_probs.npz` và ba CSV. Bản dùng để báo cáo là **`sub_final_3_blend_anchor_tiebreak.csv`**. Nếu đã có cache stack, dùng [chế độ replay](#replay) để tránh huấn luyện lại tầng meta.
+Thư mục `results/Feature fusion/Final_Ensemble_15896/` nhận `final_stack_probs.npz` và ba CSV. Bản dùng để báo cáo là **`sub_final_3_blend_anchor_tiebreak.csv`**. Nếu đã có cache stack, dùng [chế độ replay](#replay) để tránh huấn luyện lại tầng meta.

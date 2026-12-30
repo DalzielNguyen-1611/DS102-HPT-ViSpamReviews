@@ -24,7 +24,7 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification
 # 1. Cấu hình đường dẫn
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "dataset"
-RES_DIR = BASE_DIR / "res" / "Ensemble"
+RES_DIR = BASE_DIR / "results" / "Ensemble"
 CACHE_FILE = RES_DIR / "cached_probs.npz"
 OUT_JSON = RES_DIR / "top_10_ensemble_combinations.json"
 OUT_CSV = RES_DIR / "best_ensemble_submission.csv"
@@ -203,32 +203,32 @@ def extract_all_probabilities():
     # 5. LSTM
     print("   • [5/13] Bi-LSTM...")
     lstm_m = BiLSTMModel(len(vocab)).to(DEVICE)
-    lstm_pt = BASE_DIR / "res" / "Single models" / "LSTM" / "pretuning" / "best_model.pt"
+    lstm_pt = BASE_DIR / "results" / "Single models" / "LSTM" / "pretuning" / "best_model.pt"
     if not lstm_pt.exists():
-        lstm_pt = BASE_DIR / "res" / "Single models" / "LSTM" / "tuning" / "best_model.pt"
+        lstm_pt = BASE_DIR / "results" / "Single models" / "LSTM" / "tuning" / "best_model.pt"
     lstm_m.load_state_dict(torch.load(lstm_pt, map_location=DEVICE))
     dev_probs["LSTM"], test_probs["LSTM"] = run_dl_inference(lstm_m)
 
     # 6. GRU
     print("   • [6/13] Bi-GRU...")
-    gru_pt = BASE_DIR / "res" / "Single models" / "GRU" / "tuning" / "best_model.pt"
+    gru_pt = BASE_DIR / "results" / "Single models" / "GRU" / "tuning" / "best_model.pt"
     if gru_pt.exists():
         gru_m = BiGRUModel(len(vocab), embed_dim=128, hidden_dim=256, num_layers=2, dropout=0.3).to(DEVICE)
         gru_m.load_state_dict(torch.load(gru_pt, map_location=DEVICE))
     else:
-        gru_pt = BASE_DIR / "res" / "Single models" / "GRU" / "pretuning" / "best_model.pt"
+        gru_pt = BASE_DIR / "results" / "Single models" / "GRU" / "pretuning" / "best_model.pt"
         gru_m = BiGRUModel(len(vocab)).to(DEVICE)
         gru_m.load_state_dict(torch.load(gru_pt, map_location=DEVICE))
     dev_probs["GRU"], test_probs["GRU"] = run_dl_inference(gru_m)
 
     # 7. CNN
     print("   • [7/13] TextCNN...")
-    cnn_pt = BASE_DIR / "res" / "Single models" / "CNN" / "tuning" / "best_model.pt"
+    cnn_pt = BASE_DIR / "results" / "Single models" / "CNN" / "tuning" / "best_model.pt"
     if cnn_pt.exists():
         cnn_m = TextCNNModel(len(vocab), embed_dim=256, num_filters=256, filter_sizes=[2, 3, 4], dropout=0.2).to(DEVICE)
         cnn_m.load_state_dict(torch.load(cnn_pt, map_location=DEVICE))
     else:
-        cnn_pt = BASE_DIR / "res" / "Single models" / "CNN" / "pretuning" / "best_model.pt"
+        cnn_pt = BASE_DIR / "results" / "Single models" / "CNN" / "pretuning" / "best_model.pt"
         cnn_m = TextCNNModel(len(vocab)).to(DEVICE)
         cnn_m.load_state_dict(torch.load(cnn_pt, map_location=DEVICE))
     dev_probs["CNN"], test_probs["CNN"] = run_dl_inference(cnn_m)
@@ -236,12 +236,12 @@ def extract_all_probabilities():
     # --- NHÓM 3: 6 MÔ HÌNH TRANSFORMER ---
     print("\n[3/4] Đang suy luận 6 mô hình Pretrained Transformer trên GPU...")
     transformers_meta = [
-        ("BERT", "bert-base-multilingual-cased", BASE_DIR / "res" / "Single models" / "BERT" / "pretuning" / "best_model.pt"),
-        ("RoBERTa", "vinai/phobert-base-v2", BASE_DIR / "res" / "Single models" / "RoBERTa" / "pretuning" / "best_model.pt"),
-        ("DistilBERT", "distilbert-base-multilingual-cased", BASE_DIR / "res" / "Single models" / "DistilBERT" / "pretuning" / "best_model.pt"),
-        ("ALBERT", "albert-base-v2", BASE_DIR / "res" / "Single models" / "ALBERT" / "pretuning" / "best_model.pt"),
-        ("XLNet", "xlnet-base-cased", BASE_DIR / "res" / "Single models" / "XLNet" / "pretuning" / "best_model.pt"),
-        ("DenyBert", "microsoft/mdeberta-v3-base", BASE_DIR / "res" / "Single models" / "DenyBert" / "pretuning" / "best_model.pt"),
+        ("BERT", "bert-base-multilingual-cased", BASE_DIR / "results" / "Single models" / "BERT" / "pretuning" / "best_model.pt"),
+        ("RoBERTa", "vinai/phobert-base-v2", BASE_DIR / "results" / "Single models" / "RoBERTa" / "pretuning" / "best_model.pt"),
+        ("DistilBERT", "distilbert-base-multilingual-cased", BASE_DIR / "results" / "Single models" / "DistilBERT" / "pretuning" / "best_model.pt"),
+        ("ALBERT", "albert-base-v2", BASE_DIR / "results" / "Single models" / "ALBERT" / "pretuning" / "best_model.pt"),
+        ("XLNet", "xlnet-base-cased", BASE_DIR / "results" / "Single models" / "XLNet" / "pretuning" / "best_model.pt"),
+        ("DenyBert", "microsoft/mdeberta-v3-base", BASE_DIR / "results" / "Single models" / "DenyBert" / "pretuning" / "best_model.pt"),
     ]
 
     for idx, (m_key, hf_id, weight_path) in enumerate(transformers_meta, start=8):

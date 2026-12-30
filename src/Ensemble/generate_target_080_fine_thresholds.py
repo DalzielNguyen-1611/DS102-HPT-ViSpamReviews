@@ -5,7 +5,7 @@ import pandas as pd
 
 # Đường dẫn
 BASE_DIR = Path(__file__).resolve().parents[2]
-RES_DIR = BASE_DIR / "res" / "Ensemble"
+RES_DIR = BASE_DIR / "results" / "Ensemble"
 MEGA_DIR = RES_DIR / "Mega_Blend"
 MEGA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -14,7 +14,7 @@ cache = np.load(RES_DIR / "cached_probs.npz", allow_pickle=True)
 test_ids = cache["test_ids"]
 test_probs = {k[5:]: cache[k] for k in cache.files if k.startswith("test_")}
 
-lgb_path = BASE_DIR / "res" / "Single models" / "LightGBM" / "pretuning" / "probs_LightGBM.npz"
+lgb_path = BASE_DIR / "results" / "Single models" / "LightGBM" / "pretuning" / "probs_LightGBM.npz"
 if lgb_path.exists():
     test_probs["LightGBM"] = np.load(lgb_path)["test_probs"]
 

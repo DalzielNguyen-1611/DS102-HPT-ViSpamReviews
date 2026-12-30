@@ -15,7 +15,7 @@ from sklearn.metrics import f1_score, precision_recall_fscore_support
 SEED = 42
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "dataset"
-RES_DIR = ROOT / "res" / "Feature fusion" / "LinearSVM_15896"
+RES_DIR = ROOT / "results" / "Feature fusion" / "LinearSVM_15896"
 RES_DIR.mkdir(parents=True, exist_ok=True)
 
 URL_RE = re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE)

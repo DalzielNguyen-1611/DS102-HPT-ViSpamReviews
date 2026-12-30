@@ -37,10 +37,13 @@ __pycache__/
 .vscode/
 .idea/
 .DS_Store
-# Only checked-in code and selected parameter files belong under res.
-/res/**
-!/res/**/
-!/res/update_summary.py
-!/res/Single models/*/tuning/best_params.json
-!/res/Ensemble/tuned_top_5_percent_ensembles.json
-!/res/Ensemble/Mega_Blend/mega_blend_results.json
+# Keep local training artifacts out of Git. Track only the selected parameters.
+/res/
+/results/Ensemble/**
+/results/Single models/**
+/results/Feature fusion/
+!/results/Ensemble/**/
+!/results/Single models/**/
+!/results/Single models/*/tuning/best_params.json
+!/results/Ensemble/tuned_top_5_percent_ensembles.json
+!/results/Ensemble/Mega_Blend/mega_blend_results.json

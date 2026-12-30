@@ -8,10 +8,10 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
 PACK = RESULTS / "verification"
-CONFIG = ROOT / "res/Ensemble/Mega_Blend/mega_blend_results.json"
+CONFIG = RESULTS / "Ensemble/Mega_Blend/mega_blend_results.json"
 N_TRAIN, N_DEV, N_TEST = 14306, 1590, 3974
 
 

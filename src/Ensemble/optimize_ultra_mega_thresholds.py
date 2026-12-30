@@ -14,7 +14,7 @@ optuna.logging.set_verbosity(optuna.logging.WARNING)
 # 1. Đường dẫn
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "dataset"
-RES_DIR = BASE_DIR / "res" / "Ensemble"
+RES_DIR = BASE_DIR / "results" / "Ensemble"
 MEGA_DIR = RES_DIR / "Mega_Blend"
 MEGA_DIR.mkdir(parents=True, exist_ok=True)
 CACHE_MEGA = MEGA_DIR / "cached_mega_probs.npz"
@@ -54,7 +54,7 @@ def get_or_create_probs():
     import scipy.special
 
     DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    SINGLE_DIR = BASE_DIR / "res" / "Single models"
+    SINGLE_DIR = BASE_DIR / "results" / "Single models"
     CACHE_FILE = RES_DIR / "cached_probs.npz"
 
     train_df = pd.read_csv(DATA_DIR / "ds102_train.csv")

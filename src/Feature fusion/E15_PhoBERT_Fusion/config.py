@@ -17,10 +17,10 @@ GRAD_CLIP = 1.0
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA_PATH = ROOT / "dataset" / "ds102_train.csv"
-BEST_PARAMS_PATH = ROOT / "res" / "Single models" / "RoBERTa" / "tuning" / "best_params.json"
-E12_OOF_PATH = ROOT / "res" / "Feature fusion" / "E12_Class_Weighting" / "oof_predictions.csv"
+BEST_PARAMS_PATH = ROOT / "results" / "Single models" / "RoBERTa" / "tuning" / "best_params.json"
+E12_OOF_PATH = ROOT / "results" / "Feature fusion" / "E12_Class_Weighting" / "oof_predictions.csv"
 
-RES_DIR = ROOT / "res" / "Feature fusion" / "E15_PhoBERT_Fusion"
+RES_DIR = ROOT / "results" / "Feature fusion" / "E15_PhoBERT_Fusion"
 SUBDIRS = ["checkpoints", "logs", "folds", "oof", "metrics", "complementarity", "reports"]
 
 

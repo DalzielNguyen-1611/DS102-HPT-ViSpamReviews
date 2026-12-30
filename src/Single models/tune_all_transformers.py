@@ -34,7 +34,7 @@ def update_running_status(model_status):
 def check_model_completed(path: Path):
     """Kiểm tra xem mô hình đã hoàn thành toàn bộ tuning và xuất file metrics.json + best_model.pt chưa"""
     folder_name = path.parent.name
-    out_dir = BASE_DIR / "res" / "Single models" / folder_name / "tuning"
+    out_dir = BASE_DIR / "results" / "Single models" / folder_name / "tuning"
     metrics_file = out_dir / "metrics.json"
     model_file = out_dir / "best_model.pt"
 
@@ -93,7 +93,7 @@ def run_pipeline(target_models, force=False):
             print(f"\n⚠️ [{idx}/{len(target_models)}] CẢNH BÁO: {name} dừng với exit code {ret.returncode} sau {duration/60:.1f} phút.")
 
         # Cập nhật kết quả tổng hợp sau mỗi model (tự động reset current_running và làm mới số liệu)
-        update_script = BASE_DIR / "res" / "update_summary.py"
+        update_script = BASE_DIR / "src" / "tools" / "update_summary.py"
         if update_script.exists():
             subprocess.run([sys.executable, str(update_script)], check=False)
             print("📊 Đã tự động cập nhật bảng tổng kết và Dashboard thời gian thực!")

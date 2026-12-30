@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import datetime
 
 # Path definitions
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parents[2] / "results"
 
 CATEGORIES = {
     "Single models": {
@@ -166,7 +166,7 @@ def generate_summary_for_category(cat_name, config):
 *Cập nhật tự động lần cuối:* `{now_str}`
 
 > [!NOTE]
-> Bảng này được đồng bộ và cập nhật tự động từ các file `metrics.json` trong từng thư mục (`res/{cat_name}/<Model>/pretuning/` và `tuning/`).
+> Bảng này được đồng bộ và cập nhật tự động từ các file `metrics.json` trong từng thư mục (`results/{cat_name}/<Model>/pretuning/` và `tuning/`).
 
 ---
 
@@ -229,13 +229,13 @@ metrics_data = {{
     "status": "✅ Completed"
 }}
 
-output_dir = Path("project/res/{cat_name}/{models_list[0]}/pretuning")
+output_dir = Path("results/{cat_name}/{models_list[0]}/pretuning")
 output_dir.mkdir(parents=True, exist_ok=True)
 
 with open(output_dir / "metrics.json", "w", encoding="utf-8") as f:
     json.dump(metrics_data, f, indent=4, ensure_ascii=False)
 
-print("Đã lưu metrics.json! Chạy 'python project/res/update_summary.py' để cập nhật bảng tổng hợp.")
+print("Đã lưu metrics.json! Chạy 'python src/tools/update_summary.py' để cập nhật bảng tổng hợp.")
 ```
 """
     with open(summary_file, "w", encoding="utf-8") as f:

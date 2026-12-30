@@ -4,9 +4,9 @@ import argparse
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-FUSION = ROOT / "res" / "Feature fusion"
-ENSEMBLE = ROOT / "res" / "Ensemble"
+ROOT = Path(__file__).resolve().parents[2]
+FUSION = ROOT / "results" / "Feature fusion"
+ENSEMBLE = ROOT / "results" / "Ensemble"
 MEGA = ENSEMBLE / "Mega_Blend"
 TEST = ROOT / "dataset" / "ds102_test.csv"
 TEAM = ENSEMBLE / "submission_blend_5way_f1_7616.csv"

@@ -12,7 +12,7 @@ optuna.logging.set_verbosity(optuna.logging.WARNING)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = PROJECT_ROOT / "dataset"
-RES_DIR = PROJECT_ROOT / "res" / "Single models" / "Random Forest" / "tuning"
+RES_DIR = PROJECT_ROOT / "results" / "Single models" / "Random Forest" / "tuning"
 RES_DIR.mkdir(parents=True, exist_ok=True)
 
 MODEL_NAME = "Random Forest"
@@ -140,7 +140,7 @@ def main():
     print(f"   ✅ Đã lưu metrics & best_params vào: {RES_DIR}")
 
     # 6. Cập nhật bảng tổng hợp
-    update_script = PROJECT_ROOT / "res" / "update_summary.py"
+    update_script = PROJECT_ROOT / "src" / "tools" / "update_summary.py"
     if update_script.exists():
         subprocess.run(["python", str(update_script)], check=False)
         print("   ✅ Đã tự động cập nhật bảng tổng hợp kết quả (results_summary.md)!")

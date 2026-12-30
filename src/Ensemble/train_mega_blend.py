@@ -23,9 +23,9 @@ optuna.logging.set_verbosity(optuna.logging.WARNING)
 # 1. Đường dẫn
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "dataset"
-RES_DIR = BASE_DIR / "res" / "Ensemble"
+RES_DIR = BASE_DIR / "results" / "Ensemble"
 CACHE_FILE = RES_DIR / "cached_probs.npz"
-SINGLE_DIR = BASE_DIR / "res" / "Single models"
+SINGLE_DIR = BASE_DIR / "results" / "Single models"
 MEGA_DIR = RES_DIR / "Mega_Blend"
 MEGA_DIR.mkdir(parents=True, exist_ok=True)
 

@@ -1,5 +1,5 @@
 # Recommended compatibility ranges, not a lockfile for the historical runs.
--r requirements-replay.txt
+-r src/tools/requirements-replay.txt
 torch>=2.6
 transformers>=4.52,<5
 huggingface-hub>=0.30,<1

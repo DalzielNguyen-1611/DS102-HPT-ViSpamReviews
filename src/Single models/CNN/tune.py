@@ -20,7 +20,7 @@ optuna.logging.set_verbosity(optuna.logging.WARNING)
 # 1. Cấu hình đường dẫn và hằng số
 BASE_DIR = Path(__file__).resolve().parents[3]
 DATA_DIR = BASE_DIR / "dataset"
-RES_DIR = BASE_DIR / "res" / "Single models" / "CNN"
+RES_DIR = BASE_DIR / "results" / "Single models" / "CNN"
 OUT_DIR = RES_DIR / "tuning"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -375,7 +375,7 @@ def main():
     print(f"   ✅ Đã lưu metrics vào: {OUT_DIR / 'metrics.json'}")
 
     # Tự động cập nhật summary
-    update_script = BASE_DIR / "res" / "update_summary.py"
+    update_script = BASE_DIR / "src" / "tools" / "update_summary.py"
     if update_script.exists():
         subprocess.run(["python", str(update_script)], check=False)
         print("   ✅ Đã tự động cập nhật bảng tổng kết (results_summary.md)!")

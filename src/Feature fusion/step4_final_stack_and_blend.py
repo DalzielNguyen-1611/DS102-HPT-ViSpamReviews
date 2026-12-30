@@ -18,8 +18,8 @@ from sklearn.preprocessing import StandardScaler
 
 
 ROOT = Path(__file__).resolve().parents[2]
-ENSEMBLE = ROOT / "res" / "Ensemble"
-FUSION = ROOT / "res" / "Feature fusion"
+ENSEMBLE = ROOT / "results" / "Ensemble"
+FUSION = ROOT / "results" / "Feature fusion"
 OUTPUT = FUSION / "Final_Ensemble_15896"
 MEGA_DIR = ENSEMBLE / "Mega_Blend"
 ANCHOR_PATH = ENSEMBLE / "step2_anchor_080214_e15_override_075.csv"

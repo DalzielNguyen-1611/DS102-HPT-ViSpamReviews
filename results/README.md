@@ -1,10 +1,10 @@
 # Kết quả và nhật ký huấn luyện
 
-[Trang chính](../README.md) · [Hướng dẫn chạy](../docs/pipeline.md)
+[Trang chính](../README.md) · [Hướng dẫn chạy](../docs/pipeline.md) · [Siêu tham số mô hình đơn](Single%20models/) · [Trọng số ensemble](Ensemble/)
 
 [Kiểm tra kết quả bằng NumPy](verification/) · [28 cấu hình trên Dev](verification/dev_comparison.csv) · [174 lượt Optuna của 6 mô hình đơn](verification/single_optuna.csv)
 
-Chạy `python tools/verify.py` từ thư mục gốc để đối chiếu 3.974 dự đoán cuối. Thêm `--data dataset` để tính lại điểm Dev và OOF từ Train và Dev của môn học. **9/28 cấu hình Dev** cho điểm khác báo cáo từng lần chạy. [Bảng đối chiếu](verification/dev_comparison.csv) giữ cả hai bộ số liệu.
+Chạy `python src/tools/verify.py` từ thư mục gốc để đối chiếu 3.974 dự đoán cuối. Thêm `--data dataset` để tính lại điểm Dev và OOF từ Train và Dev của môn học. **9/28 cấu hình Dev** cho điểm khác báo cáo từng lần chạy. [Bảng đối chiếu](verification/dev_comparison.csv) giữ cả hai bộ số liệu.
 
 ## 1. PhoBERT trên 14.306 mẫu Train
 
@@ -18,7 +18,7 @@ Mỗi tệp JSON ghi cấu hình, fold, epoch tốt nhất, thời gian huấn l
 Nhóm dùng **E15-A và E17-A** trong bản nộp cuối. Cả hai chỉ đọc bình luận. E15-B, C và D là các cấu hình so sánh khi thêm siêu dữ liệu, TF-IDF hoặc cả hai.
 
 - [Mã cấu hình](../src/Feature%20fusion/E15_PhoBERT_Fusion/config.py) · [Huấn luyện và ghi log](../src/Feature%20fusion/E15_PhoBERT_Fusion/train.py) · [Chia fold E17](../src/Ensemble/E16_E17_Pipeline/run_e17_groupcv.py)
-- Thư mục gốc của các lần chạy là `res/Feature fusion/E15_PhoBERT_Fusion/` và `res/Ensemble/E17_GroupCV/`.
+- Thư mục gốc của các lần chạy là `results/Feature fusion/E15_PhoBERT_Fusion/` và `results/Ensemble/E17_GroupCV/`.
 
 ## 2. Stacking trên 15.896 mẫu Train và Dev
 
@@ -29,7 +29,7 @@ Nhóm dùng **E15-A và E17-A** trong bản nộp cuối. Cả hai chỉ đọc 
 
 Bốn mô hình cơ sở là Linear SVM, Qwen3-4B, Gemma-3-4B và ViSoBERT. Các dòng còn lại ghi kết quả của ba mô hình tầng trên và tổ hợp của chúng. Nhánh này đánh số fold từ 0 đến 4, còn E15 và E17 dùng 1 đến 5.
 
-[Mã đánh giá OOF](../src/Feature%20fusion/evaluate_meta_oof.py) ghi các bảng vào `res/Feature fusion/Final_Ensemble_15896/meta_oof_evaluation/`. [Mã stacking và ghép bản nộp](../src/Feature%20fusion/step4_final_stack_and_blend.py) mô tả các bước tiếp theo.
+[Mã đánh giá OOF](../src/Feature%20fusion/evaluate_meta_oof.py) ghi các bảng vào `results/Feature fusion/Final_Ensemble_15896/meta_oof_evaluation/`. [Mã stacking và ghép bản nộp](../src/Feature%20fusion/step4_final_stack_and_blend.py) mô tả các bước tiếp theo.
 
 ### Qwen3-4B, Gemma-3-4B và ViSoBERT
 

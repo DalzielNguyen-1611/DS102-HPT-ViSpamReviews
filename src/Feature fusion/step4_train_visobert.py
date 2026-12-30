@@ -30,7 +30,7 @@ from sklearn.metrics import f1_score, precision_recall_fscore_support
 
 SEED = 42
 DATA_DIR = ROOT / "dataset"
-RES_DIR = ROOT / "res" / "Feature fusion" / "ViSoBERT_15896"
+RES_DIR = ROOT / "results" / "Feature fusion" / "ViSoBERT_15896"
 RES_DIR.mkdir(parents=True, exist_ok=True)
 WORD_TOKEN_RE = re.compile(r"\w+", re.UNICODE)
 

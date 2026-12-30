@@ -16,9 +16,9 @@ from data import PhoBERTFusionDataset
 from models import PhoBERTFusionClassifier
 
 DATA_DIR = ROOT / "dataset"
-MEGA_DIR = ROOT / "res" / "Ensemble" / "Mega_Blend"
-OUT_PATH = ROOT / "res" / "Ensemble" / "step2_anchor_080214_e15_override_075.csv"
-E17_RES_DIR = ROOT / "res" / "Ensemble" / "E17_GroupCV"
+MEGA_DIR = ROOT / "results" / "Ensemble" / "Mega_Blend"
+OUT_PATH = ROOT / "results" / "Ensemble" / "step2_anchor_080214_e15_override_075.csv"
+E17_RES_DIR = ROOT / "results" / "Ensemble" / "E17_GroupCV"
 
 
 def main():

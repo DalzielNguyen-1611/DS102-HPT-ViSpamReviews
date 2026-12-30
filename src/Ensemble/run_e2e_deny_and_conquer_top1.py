@@ -17,10 +17,10 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification, get_
 # -----------------------------------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "dataset"
-DENY_DIR = BASE_DIR / "res" / "Single models" / "DenyBert"
+DENY_DIR = BASE_DIR / "results" / "Single models" / "DenyBert"
 DENY_TUNE_DIR = DENY_DIR / "tuning"
 DENY_TUNE_DIR.mkdir(parents=True, exist_ok=True)
-RES_ENSEMBLE = BASE_DIR / "res" / "Ensemble"
+RES_ENSEMBLE = BASE_DIR / "results" / "Ensemble"
 MEGA_DIR = RES_ENSEMBLE / "Mega_Blend"
 MEGA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -287,10 +287,10 @@ def step_2_update_cache_and_compute_master(dev_probs_deny, test_probs_deny, y_de
     test_probs = {k[5:]: cache_dict[k] for k in cache_dict if k.startswith("test_")}
 
     # Nạp LightGBM & CatBoost tuned nếu có
-    lgb_tune = BASE_DIR / "res" / "Single models" / "LightGBM" / "tuning" / "probs_LightGBM.npz"
+    lgb_tune = BASE_DIR / "results" / "Single models" / "LightGBM" / "tuning" / "probs_LightGBM.npz"
     if lgb_tune.exists():
         test_probs["LightGBM"] = np.load(lgb_tune)["test_probs"]
-    cb_tune = BASE_DIR / "res" / "Single models" / "CatBoost" / "tuning" / "probs_CatBoost.npz"
+    cb_tune = BASE_DIR / "results" / "Single models" / "CatBoost" / "tuning" / "probs_CatBoost.npz"
     if cb_tune.exists():
         test_probs["CatBoost"] = np.load(cb_tune)["test_probs"]
 

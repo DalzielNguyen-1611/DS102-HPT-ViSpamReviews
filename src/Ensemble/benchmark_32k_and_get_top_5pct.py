@@ -10,7 +10,7 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 # 1. Cấu hình đường dẫn
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "dataset"
-RES_DIR = BASE_DIR / "res" / "Ensemble"
+RES_DIR = BASE_DIR / "results" / "Ensemble"
 CACHE_FILE = RES_DIR / "cached_probs.npz"
 
 OUT_JSON = RES_DIR / "top_5_percent_ensembles.json"
@@ -52,12 +52,12 @@ def load_all_15_model_probabilities():
             test_probs[m_name] = loaded[f"test_{m_name}"]
 
     # Nạp thêm 2 mô hình cây GBDT: LightGBM và CatBoost (ưu tiên bản Tuning tối ưu nhất)
-    lgb_tune = BASE_DIR / "res" / "Single models" / "LightGBM" / "tuning" / "probs_LightGBM.npz"
-    lgb_pre = BASE_DIR / "res" / "Single models" / "LightGBM" / "pretuning" / "probs_LightGBM.npz"
+    lgb_tune = BASE_DIR / "results" / "Single models" / "LightGBM" / "tuning" / "probs_LightGBM.npz"
+    lgb_pre = BASE_DIR / "results" / "Single models" / "LightGBM" / "pretuning" / "probs_LightGBM.npz"
     lgb_path = lgb_tune if lgb_tune.exists() else lgb_pre
 
-    cb_tune = BASE_DIR / "res" / "Single models" / "CatBoost" / "tuning" / "probs_CatBoost.npz"
-    cb_pre = BASE_DIR / "res" / "Single models" / "CatBoost" / "pretuning" / "probs_CatBoost.npz"
+    cb_tune = BASE_DIR / "results" / "Single models" / "CatBoost" / "tuning" / "probs_CatBoost.npz"
+    cb_pre = BASE_DIR / "results" / "Single models" / "CatBoost" / "pretuning" / "probs_CatBoost.npz"
     cb_path = cb_tune if cb_tune.exists() else cb_pre
 
     if lgb_path.exists():

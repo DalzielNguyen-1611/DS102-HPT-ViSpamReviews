@@ -7,7 +7,7 @@ import pandas as pd
 
 # Đường dẫn
 BASE_DIR = Path(__file__).resolve().parents[2]
-RES_DIR = BASE_DIR / "res" / "Ensemble"
+RES_DIR = BASE_DIR / "results" / "Ensemble"
 MEGA_DIR = RES_DIR / "Mega_Blend"
 FRIEND_CSV = RES_DIR / "submission_blend_5way_f1_7616.csv"
 CACHE_MEGA = MEGA_DIR / "cached_mega_probs.npz"

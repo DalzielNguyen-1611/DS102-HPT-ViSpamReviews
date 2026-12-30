@@ -12,7 +12,7 @@ from sklearn.metrics import classification_report, f1_score, accuracy_score, pre
 # Paths
 BASE_DIR = Path(__file__).resolve().parents[3]
 DATA_DIR = BASE_DIR / "dataset"
-RES_DIR = BASE_DIR / "res" / "Single models" / "Complement Naive Bayes"
+RES_DIR = BASE_DIR / "results" / "Single models" / "Complement Naive Bayes"
 MODEL_NAME = "Complement Naive Bayes"
 
 def load_data():

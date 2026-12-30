@@ -12,7 +12,7 @@ optuna.logging.set_verbosity(optuna.logging.WARNING)
 
 # 1. Cấu hình đường dẫn
 BASE_DIR = Path(__file__).resolve().parents[2]
-RES_DIR = BASE_DIR / "res" / "Ensemble"
+RES_DIR = BASE_DIR / "results" / "Ensemble"
 CACHE_FILE = RES_DIR / "cached_probs.npz"
 
 INPUT_TOP5_JSON = RES_DIR / "top_5_percent_ensembles.json"
@@ -44,12 +44,12 @@ def load_all_probabilities():
     test_probs = {key[5:]: loaded[key] for key in loaded.files if key.startswith("test_")}
 
     # Nạp 2 mô hình GBDT: LightGBM và CatBoost (ưu tiên bản Tuning tối ưu nhất)
-    lgb_tune = BASE_DIR / "res" / "Single models" / "LightGBM" / "tuning" / "probs_LightGBM.npz"
-    lgb_pre = BASE_DIR / "res" / "Single models" / "LightGBM" / "pretuning" / "probs_LightGBM.npz"
+    lgb_tune = BASE_DIR / "results" / "Single models" / "LightGBM" / "tuning" / "probs_LightGBM.npz"
+    lgb_pre = BASE_DIR / "results" / "Single models" / "LightGBM" / "pretuning" / "probs_LightGBM.npz"
     lgb_path = lgb_tune if lgb_tune.exists() else lgb_pre
 
-    cb_tune = BASE_DIR / "res" / "Single models" / "CatBoost" / "tuning" / "probs_CatBoost.npz"
-    cb_pre = BASE_DIR / "res" / "Single models" / "CatBoost" / "pretuning" / "probs_CatBoost.npz"
+    cb_tune = BASE_DIR / "results" / "Single models" / "CatBoost" / "tuning" / "probs_CatBoost.npz"
+    cb_pre = BASE_DIR / "results" / "Single models" / "CatBoost" / "pretuning" / "probs_CatBoost.npz"
     cb_path = cb_tune if cb_tune.exists() else cb_pre
 
     if lgb_path.exists():
